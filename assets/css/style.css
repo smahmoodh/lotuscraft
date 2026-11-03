@@ -68,7 +68,7 @@ nav a:not(.btn):hover::after{width:100%}
 .head p{color:var(--ink-soft)}
 
 /* دسته‌بندی محصولات */
-.cats{display:grid;grid-template-columns:repeat(auto-fit,minmax(20px,1fr));gap:20px;cursor: pointer;}
+.cats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px;cursor: pointer;}
 .cat{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:28px 22px;text-align:center;transition:border-color .3s,transform .3s}
 .cat:hover{border-color:var(--brand);transform:translateY(-5px)}
 .cat .ic{font-size:2.2rem;display:block;margin-bottom:8px}
@@ -145,11 +145,13 @@ footer p{opacity:.85;margin-bottom:4px;font-size:.93rem}
   .hero-grid,.about{grid-template-columns:1fr}
   .hero{padding:60px 0 50px}
   .hero-art{max-width:300px;order:-1}
+  .header-inner{flex-direction: row-reverse;}
   .menu-btn{display:block}
   nav{position:absolute;top:100%;right:0;left:0;background:#fff;flex-direction:column;padding:20px;gap:16px;border-bottom:1px solid var(--line);display:none}
   nav.open{display:flex}
   .section{padding:64px 0}
   .ig-btn{display:none}
+  .chips {align-content: space-between;justify-content: space-between;}
 }
 @media(prefers-reduced-motion:reduce){
   *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
