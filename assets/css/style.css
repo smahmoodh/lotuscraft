@@ -68,7 +68,7 @@ nav a:not(.btn):hover::after{width:100%}
 .head p{color:var(--ink-soft)}
 
 /* دسته‌بندی محصولات */
-.cats{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:20px}
+.cats{display:grid;grid-template-columns:repeat(auto-fit,minmax(20px,1fr));gap:20px;cursor: pointer;}
 .cat{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:28px 22px;text-align:center;transition:border-color .3s,transform .3s}
 .cat:hover{border-color:var(--brand);transform:translateY(-5px)}
 .cat .ic{font-size:2.2rem;display:block;margin-bottom:8px}
