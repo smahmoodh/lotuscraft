@@ -1,7 +1,7 @@
 /* استایل‌های مربوط به پست‌های اینستاگرام (استخراج شده) */
-@import url('Te_nEzyzJOh.min.css');
-@import url('ZPN6zNhQD_3.min.css');
-@import url('lqrSsu1l-Wa.min.css');
+@import url('Te_nEzyzJOh.min.css?ver=3.0.2');
+@import url('ZPN6zNhQD_3.min.css?ver=3.0.2');
+@import url('lqrSsu1l-Wa.min.css?ver=3.0.2');
 
 /* استایل‌های اصلی سایت شما (باید در انتها باشد تا بر سایر استایل‌ها اولویت داشته باشد) */
-@import url('style.min.css');
+@import url('style.min.css?ver=3.0.2');
