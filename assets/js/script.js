@@ -22,23 +22,23 @@ document.addEventListener("DOMContentLoaded", () => {
   document.querySelector(".ig-next")?.addEventListener("click", () => moveSlide(1));
 
   // تشخیص در دسترس بودن اینستاگرام (به‌جای تشخیص کشور؛ با فیلترشکن هم درست کار می‌کند)
-  const feed = document.getElementById("instagram-feed");
-  const showFallback = () => { feed.classList.add("ig-off"); document.getElementById("igNote").hidden = false; };
-  const probe = () => {
-    const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), 4000);
-    return fetch("https://www.instagram.com/favicon.ico", { mode: "no-cors", cache: "no-store", signal: ctl.signal })
-      .then(() => true, () => false).finally(() => clearTimeout(t));
-  };
-  let started = false;
-  const loadIG = async () => {
-    if (started) return; started = true;
-    if (!(await probe())) return showFallback();
-    const s = document.createElement("script");
-    s.async = true; s.src = "https://www.instagram.com/embed.js";
-    s.onload = () => window.instgrm?.Embeds.process();
-    s.onerror = showFallback;
-    document.body.appendChild(s);
-    setTimeout(() => { if (!document.querySelector("#igTrack iframe")) showFallback(); }, 10000);
-  };
-  new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { loadIG(); o.disconnect(); } }, { rootMargin: "400px" }).observe(feed);
+  // const feed = document.getElementById("instagram-feed");
+  // const showFallback = () => { feed.classList.add("ig-off"); document.getElementById("igNote").hidden = false; };
+  // const probe = () => {
+  //   const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), 4000);
+  //   return fetch("https://www.instagram.com/favicon.ico", { mode: "no-cors", cache: "no-store", signal: ctl.signal })
+  //     .then(() => true, () => false).finally(() => clearTimeout(t));
+  // };
+  // let started = false;
+  // const loadIG = async () => {
+  //   if (started) return; started = true;
+  //   if (!(await probe())) return showFallback();
+  //   const s = document.createElement("script");
+  //   s.async = true; s.src = "https://www.instagram.com/embed.js";
+  //   s.onload = () => window.instgrm?.Embeds.process();
+  //   s.onerror = showFallback;
+  //   document.body.appendChild(s);
+  //   setTimeout(() => { if (!document.querySelector("#igTrack iframe")) showFallback(); }, 10000);
+  // };
+  // new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { loadIG(); o.disconnect(); } }, { rootMargin: "400px" }).observe(feed);
 });
