@@ -1,7 +1,30 @@
-/* استایل‌های مربوط به پست‌های اینستاگرام (استخراج شده) */
-@import url('Te_nEzyzJOh.min.css?ver=3.0.2');
-@import url('ZPN6zNhQD_3.min.css?ver=3.0.2');
-@import url('lqrSsu1l-Wa.min.css?ver=3.0.2');
+/* استایل‌های اصلی سایت لوتوس */
+@import url('style.min.css?ver=4.0.0');
 
-/* استایل‌های اصلی سایت شما (باید در انتها باشد تا بر سایر استایل‌ها اولویت داشته باشد) */
-@import url('style.min.css?ver=3.0.2');
+/* اصلاح نمایش عناصر reveal پس از مشاهده در صفحه */
+.reveal.in { opacity: 1; transform: none; }
+
+.category-note { max-width: 850px; margin: 24px auto 0; text-align: center; color: var(--ink-soft); }
+.cats a.cat { color: inherit; text-decoration: none; display: block; }
+.cats a.cat:focus-visible { outline: 3px solid var(--brand-deep); outline-offset: 4px; }
+.social-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 18px; }
+.social-card { display: block; position: relative; aspect-ratio: 4 / 5; overflow: hidden; border-radius: var(--r); background: var(--sand); text-decoration: none; }
+.social-card img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s; }
+.social-card:hover img { transform: scale(1.04); }
+.social-card span { position: absolute; inset: auto 0 0; padding: 28px 12px 12px; color: white; background: linear-gradient(transparent, #2a2226c9); text-align: center; font-weight: 700; }
+.social-follow { text-align: center; margin-top: 28px; }
+.inner-hero { background: radial-gradient(circle at 85% 20%, var(--sand), transparent 55%), var(--blush); padding: 64px 0 54px; }
+.inner-hero h1 { font-size: clamp(2rem, 4.5vw, 3rem); line-height: 1.4; margin-bottom: 16px; }
+.inner-hero p { color: var(--ink-soft); max-width: 850px; font-size: 1.08rem; }
+.breadcrumb { color: var(--ink-soft); font-size: .9rem; margin-bottom: 22px; }
+.breadcrumb a { color: var(--brand-deep); text-decoration: none; }
+.content-copy { max-width: 900px; margin: 0 auto; }
+.content-copy h2 { font-size: clamp(1.4rem, 3vw, 2rem); margin: 30px 0 12px; }
+.content-copy p, .content-copy li { color: var(--ink-soft); line-height: 2.1; }
+.content-copy ul { padding-right: 24px; margin: 12px 0; }
+.inner-gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; margin-top: 28px; }
+.inner-gallery figure { overflow: hidden; border-radius: var(--r); background: var(--sand); }
+.inner-gallery img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+.inner-gallery figcaption { padding: 12px; font-weight: 600; }
+.inner-cta { margin-top: 38px; text-align: center; }
+@media (max-width: 600px) { .social-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; } }

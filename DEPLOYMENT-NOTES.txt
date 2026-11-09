@@ -1,0 +1,27 @@
+LotusCraft - نسخه بهینه‌شده برای معرفی برند و سئو
+
+ساختار صفحات جدید:
+- /resin-jewelry/ : زیورآلات رزینی (گوشواره، گردنبند، انگشتر، نماد ماه تولد)
+- /resin-art/ : تابلوهای رزینی و آثار آبستره
+- /resin-accessories/ : بوکمارک، جاکلیدی، قاب گوشی و اکسسوری
+
+هیچ صفحه جداگانه‌ای برای تک‌تک محصولات ساخته نشده است. صفحات بالا، صفحات دسته‌بندی/موضوعی هستند.
+
+انتشار روی Cloudflare Workers با Static Assets:
+1) کل محتوای این ZIP را در پوشه خروجی Worker قرار دهید؛ index.html باید در ریشه پوشه باشد.
+2) مطمئن شوید پوشه‌های resin-jewelry، resin-art و resin-accessories همراه index.html خودشان Deploy می‌شوند.
+3) اگر Worker از assets directory استفاده می‌کند، binding مربوط به ASSETS باید همان پوشه خروجی را سرو کند و مسیرهای پوشه‌ای به index.html ختم شوند.
+4) پس از Deploy این URLها را در مرورگر ناشناس بررسی کنید:
+   https://lotuscraft.ir/
+   https://lotuscraft.ir/resin-jewelry/
+   https://lotuscraft.ir/resin-art/
+   https://lotuscraft.ir/resin-accessories/
+5) سپس sitemap.xml را در Google Search Console دوباره Submit کنید و برای هر سه URL جدید URL Inspection > Request Indexing بزنید.
+
+نکته: فایل فعلی _headers حفظ شده است. اگر Worker فعلی برای تمام مسیرهای ناشناخته پاسخ index.html را برمی‌گرداند، قبل از Deploy مطمئن شوید مسیرهای پوشه‌ای فایل index.html خودشان را دریافت می‌کنند؛ از fallback تک‌صفحه‌ای برای همه URLها استفاده نکنید.
+
+
+Instagram feed note:
+- The homepage Instagram section uses the original embedded-post markup again.
+- The official Instagram embed.js script loads lazily when the feed approaches the viewport.
+- Instagram embeds require the visitor's browser/network to reach Instagram; if Instagram is blocked, the embedded content may not fully render.

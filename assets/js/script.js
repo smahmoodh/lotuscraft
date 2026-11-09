@@ -41,4 +41,39 @@ document.addEventListener("DOMContentLoaded", () => {
   //   setTimeout(() => { if (!document.querySelector("#igTrack iframe")) showFallback(); }, 10000);
   // };
   // new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { loadIG(); o.disconnect(); } }, { rootMargin: "400px" }).observe(feed);
+
+  // بارگذاری تدریجی پست‌های واقعی اینستاگرام هنگام نزدیک‌شدن بخش به viewport
+  // const feed = document.getElementById("instagram-feed");
+  // if (feed) {
+  //   let embedsLoaded = false;
+  //   const loadInstagramEmbeds = () => {
+  //     if (embedsLoaded) return;
+  //     embedsLoaded = true;
+
+  //     if (window.instgrm?.Embeds?.process) {
+  //       window.instgrm.Embeds.process();
+  //       return;
+  //     }
+
+  //     const embedScript = document.createElement("script");
+  //     embedScript.async = true;
+  //     embedScript.src = "https://www.instagram.com/embed.js";
+  //     embedScript.onload = () => window.instgrm?.Embeds?.process();
+  //     embedScript.onerror = () => feed.classList.add("ig-off");
+  //     document.body.appendChild(embedScript);
+  //   };
+
+  //   if ("IntersectionObserver" in window) {
+  //     const feedObserver = new IntersectionObserver((entries, observer) => {
+  //       if (entries.some(entry => entry.isIntersecting)) {
+  //         loadInstagramEmbeds();
+  //         observer.disconnect();
+  //       }
+  //     }, { rootMargin: "500px 0px" });
+  //     feedObserver.observe(feed);
+  //   } else {
+  //     loadInstagramEmbeds();
+  //   }
+  // }
+
 });
