@@ -1,6 +1,6 @@
 /* استایل‌های اصلی سایت لوتوس */
-@import url('style.min.css?ver=4.0.0');
-
+@import url('instagram-embed.min.css?ver=4.0.1');
+@import url('style.css?ver=4.0.1');
 /* اصلاح نمایش عناصر reveal پس از مشاهده در صفحه */
 .reveal.in { opacity: 1; transform: none; }
 
