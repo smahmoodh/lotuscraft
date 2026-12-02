@@ -1,12 +1,15 @@
-# هدرهای امنیتی برای کل سایت
+# Security headers for all static responses
 /*
+  Content-Security-Policy: default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; script-src-attr 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://www.google-analytics.com https://www.googletagmanager.com; font-src 'self' data:; connect-src 'self' https://www.googletagmanager.com https://www.google-analytics.com https://region1.google-analytics.com; frame-src https://www.googletagmanager.com; upgrade-insecure-requests
+  X-Frame-Options: DENY
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: accelerometer=(), autoplay=(), camera=(), display-capture=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), midi=(), payment=(), picture-in-picture=(), usb=()
 
-# کش طولانی‌مدت برای فایل‌های استاتیک (CSS، JS، تصاویر)
+# Long-lived cache for static assets (CSS, JS, images)
 /assets/*
   Cache-Control: public, max-age=31536000, immutable
 
-# کش کوتاه‌تر برای فایل‌های HTML
+# Shorter cache for HTML files
 /*.html
   Cache-Control: public, max-age=3600, must-revalidate
