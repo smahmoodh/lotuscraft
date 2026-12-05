@@ -40,7 +40,6 @@
 | /resin-jewelry/* | public, max-age=3600, must-revalidate |
 | /resin-art/* | public, max-age=3600, must-revalidate |
 | /resin-accessories/* | public, max-age=3600, must-revalidate |
-| /*.html | public, max-age=3600, must-revalidate |
 
 ## نکات مهم کش
 
