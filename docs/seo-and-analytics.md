@@ -32,7 +32,7 @@
 ## Google Tag Manager
 
 - شناسه کانتینر: GTM-K5TNKCLP
-- GTM فقط در index.html بارگذاری می‌شود؛ بنابراین صفحات داخلی در وضعیت مستندشده GTM ندارند.
-- window.dataLayer و تابع gtag تعریف شده‌اند و gtag('js', new Date()) اجرا می‌شود.
-- gtag('config', ...) در کد صفحه وجود ندارد؛ تنظیم تگ‌ها باید داخل GTM انجام شود.
+- اسنیپت استاندارد GTM با شناسه GTM-K5TNKCLP در هر چهار صفحه بارگذاری می‌شود و dataLayer پیش از دریافت اسکریپت مقداردهی اولیه می‌شود.
+- noscript iframe نیز برای حالت غیرفعال بودن JavaScript اضافه شده است.
+- ثبت page_view و سایر رویدادها به پیکربندی تگ‌ها و Triggerها در پنل GTM وابسته است؛ پس از انتشار با Preview بررسی شود.
 - دامنه‌های GTM و Google Analytics در CSP فایل _headers مجاز شده‌اند.

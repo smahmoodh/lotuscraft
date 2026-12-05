@@ -265,7 +265,6 @@ a.ViewProfileButton:hover { background-color:rgb(var(--blue-6)); text-decoration
 .Likes:hover .LikeSprite { display:none; }
 .Comments:hover, .Save:hover { opacity:.5; }
 .Save { margin-left:auto; }
-.SocialProof { align-items:flex-start; display:flex; flex-direction:row; padding:0 10px 6px; }
 .SocialProof a { font-weight:var(--font-weight-system-semibold); font-size:14px; color:rgb(var(--ig-primary-text)); }
 .Footer { align-items:center; border-top:1px solid rgb(var(--ig-separator)); display:flex; flex-direction:row; height:44px; padding:0 10px; }
 a.CommentInput { color:rgb(var(--ig-secondary-text)); font-size:14px; line-height:17px; padding:0; text-decoration:none; }
