@@ -6,10 +6,23 @@
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: accelerometer=(), autoplay=(), camera=(), display-capture=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), midi=(), payment=(), picture-in-picture=(), usb=()
 
-# Long-lived cache for static assets (CSS, JS, images)
+# Assets use a short browser TTL because filenames are not content-hashed.
+# Version query parameters are used for CSS and JavaScript; new images should use new filenames.
 /assets/*
-  Cache-Control: public, max-age=31536000, immutable
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
 
-# Shorter cache for HTML files
+# HTML routes: explicit directory routes are required for clean URLs.
+/
+  Cache-Control: public, max-age=3600, must-revalidate
+
+/resin-jewelry/*
+  Cache-Control: public, max-age=3600, must-revalidate
+
+/resin-art/*
+  Cache-Control: public, max-age=3600, must-revalidate
+
+/resin-accessories/*
+  Cache-Control: public, max-age=3600, must-revalidate
+
 /*.html
   Cache-Control: public, max-age=3600, must-revalidate
