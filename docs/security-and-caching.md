@@ -35,12 +35,16 @@
 
 | الگو | Cache-Control |
 |---|---|
-| /assets/* | public, max-age=31536000, immutable |
+| /assets/* | public, max-age=86400, stale-while-revalidate=604800 |
+| / | public, max-age=3600, must-revalidate |
+| /resin-jewelry/* | public, max-age=3600, must-revalidate |
+| /resin-art/* | public, max-age=3600, must-revalidate |
+| /resin-accessories/* | public, max-age=3600, must-revalidate |
 | /*.html | public, max-age=3600, must-revalidate |
 
 ## نکات مهم کش
 
-1. نام فایل‌ها hash ندارند. با کش یک‌ساله و immutable، تغییر محتوای فایل بدون تغییر URL ممکن است نسخه جدید را به کاربران قدیمی نرساند.
-2. پس از تغییر main.css یا script.js، پارامتر ?ver= باید در هر چهار صفحه به‌صورت یکسان افزایش یابد.
+1. نام فایل‌ها hash ندارند؛ بنابراین کش مرورگر برای assets به یک روز محدود شده و stale-while-revalidate تا هفت روز اجازه استفاده موقت از نسخه کش‌شده را می‌دهد.
+2. پس از تغییر main.css یا script.js، پارامتر ?ver= باید در هر چهار صفحه به‌صورت یکسان افزایش یابد؛ نسخه فعلی 4.2.0 است.
 3. برای تصویر جدید از نام فایل جدید استفاده کنید و فایل قبلی را overwrite نکنید.
-4. الگوی /*.html ممکن است مسیرهای پوشه‌ای مانند / و /resin-art/ را پوشش ندهد؛ هدرهای واقعی این URLها باید روی میزبان بررسی شوند.
+4. مسیرهای اصلی و دسته‌بندی‌ها در _headers صریح تعریف شده‌اند؛ با این حال، هدرهای واقعی پاسخ‌ها باید پس از انتشار بررسی شوند.
